@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Invisible Hand: A Surveillance Poem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Courier+Prime:wght@400;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/locomotive-scroll/4.1.4/locomotive-scroll.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d32f2f;
+            --secondary: #1976d2;
+            --accent: #4caf50;
+            --dark: #0a0a14;
+            --darker: #050508;
+            --card: #1a1a2e;
+            --text: #e0e0e0;
+            --muted: #9e9e9e;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: #000000;
+            color: var(--text);
+            line-height: 1.9;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Matrix Rain Background Canvas */
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        /* Floating binary code */
+        .binary-float {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .binary-text {
+            position: absolute;
+            font-family: 'Courier Prime', monospace;
+            color: var(--primary);
+            font-size: 12px;
+            opacity: 0.3;
+            animation: float-binary 20s linear infinite;
+        }
+
+        @keyframes float-binary {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glitch effect overlay */
+        .glitch-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: glitch-fade 8s infinite;
+        }
+
+        @keyframes glitch-fade {
+            0%, 90%, 100% { opacity: 0; }
+            91%, 94% { opacity: 0.1; }
+        }
+
+        /* Animated scanlines */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(211, 47, 47, 0.03),
+                    rgba(211, 47, 47, 0.03) 1px,
+                    transparent 1px,
+                    transparent 3px
+                );
+            pointer-events: none;
+            z-index: 2;
+            animation: scanline-move 8s linear infinite;
+        }
+
+        @keyframes scanline-move {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--primary);
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.3);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2000;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, #ff5252 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(211, 47, 47, 0.6);
+        }
+
+        /* Main container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content {
+            margin-top: 70px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(211, 47, 47, 0.15) 0%, transparent 70%);
+            animation: pulse-glow 8s ease-in-out infinite;
+            z-index: 0;
+            filter: blur(60px);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .hero-title h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 30px rgba(211, 47, 47, 0.4);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3em;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(25, 118, 210, 0.3);
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 1.05em;
+            color: var(--muted);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--primary);
+            font-size: 2em;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(15px); }
+        }
+
+        /* Poem Container */
+        .poem-container {
+            position: relative;
+            z-index: 10;
+            padding: 100px 0;
+        }
+
+        .poem-stanza {
+            margin: 80px 0;
+            padding: 50px;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(211, 47, 47, 0.4);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            box-shadow: 0 0 30px rgba(211, 47, 47, 0.1),
+                        inset 0 0 50px rgba(211, 47, 47, 0.03);
+        }
+
+        .stanza-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: rgba(211, 47, 47, 0.2);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-weight: 900;
+        }
+
+        .poem-text {
+            font-size: 1.15em;
+            line-height: 2;
+            color: var(--text);
+            font-style: italic;
+            margin-bottom: 0;
+        }
+
+        .poem-text em {
+            color: var(--muted);
+            font-style: normal;
+        }
+
+        .eyes {
+            color: var(--primary);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .heart {
+            color: var(--secondary);
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .stanza-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(211, 47, 47, 0.3);
+        }
+
+        /* Section divider */
+        .divider {
+            text-align: center;
+            margin: 60px 0;
+            color: var(--primary);
+            font-size: 1.5em;
+            opacity: 0.5;
+        }
+
+        /* Thematic elements */
+        .theme-badge {
+            display: inline-block;
+            background: rgba(211, 47, 47, 0.1);
+            border: 1px solid var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: 'Courier Prime', monospace;
+        }
+
+        /* Data visualization themed boxes */
+        .data-insight {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid var(--secondary);
+            border: 1px solid rgba(211, 47, 47, 0.2);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.1);
+        }
+
+        .data-insight strong {
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            border-top: 1px solid var(--primary);
+            box-shadow: 0 0 30px rgba(211, 47, 47, 0.2);
+            padding: 60px 40px;
+            text-align: center;
+            color: var(--muted);
+            margin-top: 100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        .footer-highlight {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title h1 {
+                font-size: 3em;
+            }
+
+            .poem-stanza {
+                padding: 30px;
+                margin: 60px 0;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 1.1em;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero-title h1 {
+                font-size: 2em;
+            }
+
+            .poem-stanza {
+                padding: 25px;
+                margin: 40px 0;
+            }
+
+            .poem-text {
+                font-size: 1em;
+                line-height: 1.7;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Matrix Background Canvas -->
+<canvas id="matrix-bg"></canvas>
+
+<!-- Binary Float Effect -->
+<div class="binary-float" id="binary-container"></div>
+
+<!-- Glitch Overlay -->
+<div class="glitch-overlay"></div>
+
+<!-- Locomotive Scroll Container -->
+<div data-scroll-container>
+
+<!-- Navigation -->
+<nav data-scroll data-scroll-sticky data-scroll-target="#scroll-container">
+    <div class="logo">THE INVISIBLE HAND</div>
+    <ul>
+        <li><a href="#watching">The Watching</a></li>
+        <li><a href="#pattern">The Pattern</a></li>
+        <li><a href="#oracle">The Oracle</a></li>
+        <li><a href="#whisperer">The Whisperer</a></li>
+        <li><a href="#loop">The Loop</a></li>
+        <li><a href="#question">The Question</a></li>
+    </ul>
+</nav>
+
+<div class="content" id="scroll-container">
+
+    <!-- Hero Section -->
+    <div class="hero" data-scroll-section>
+        <div class="hero-title" data-scroll data-scroll-speed="2">
+            <h1>The <span>Invisible Hand</span></h1>
+            <div class="hero-subtitle">A Poem of Watching, Predicting, Shaping</div>
+            <div class="hero-description">
+                A narrative exploration of how machine learning, facial recognition, behavioral prediction, and micro-targeted influence combine to reshape political behavior at scale. Based on the framework: <em>Behavioral Prediction and Ideological Influence Through Long-Term Protester Tracking and Social Media Micro-Targeting.</em>
+            </div>
+        </div>
+        <div class="scroll-indicator" data-scroll data-scroll-speed="3">↓</div>
+    </div>
+
+    <!-- Poem Container -->
+    <div class="container poem-container" data-scroll-section>
+
+        <!-- Stanza 1: The Watching -->
+        <div id="watching" class="poem-stanza" data-scroll data-scroll-speed="1">
+            <div class="stanza-number">I</div>
+            <div class="theme-badge">DATA COLLECTION LAYER</div>
+            <div class="stanza-title">The Watching</div>
+            <div class="poem-text">
+                <em>In the city's endless eyes, it begins—</em><br>
+                Cameras on corners, drones in the sky,<br>
+                <span class="eyes">They see you marching, fist held high,</span><br>
+                Snap your face from a thousand lies.<br><br>
+
+                Not just a photo, but a trail through years—<br>
+                Your steps, your shouts, your falling tears.<br>
+                It gathers scraps from screens you scroll,<br>
+                Likes, rants, hearts—a digital soul.
+            </div>
+            <div class="data-insight">
+                <strong>System Note:</strong> Visual surveillance (CCTV, drones, body cameras) + behavioral data (attendance, movement patterns) + emotional cues (facial expressions, stress indicators) + social media traces (posts, likes, group membership) = complete multi-modal profile.
+            </div>
+        </div>
+
+        <div class="divider">⛛ ⛛ ⛛</div>
+
+        <!-- Stanza 2: The Pattern Weaver -->
+        <div id="pattern" class="poem-stanza" data-scroll data-scroll-speed="1">
+            <div class="stanza-number">II</div>
+            <div class="theme-badge">FEATURE ENGINEERING & MODELING</div>
+            <div class="stanza-title">The Pattern-Weaver</div>
+            <div class="poem-text">
+                Faces aligned, emotions weighed,<br>
+                Patterns emerge where humans fade.<br>
+                <span class="heart">Your fire cools? Your allies stray?</span><br>
+                It counts your steps, your words' decay.<br><br>
+
+                Graphs of friends, threads of your thought,<br>
+                Time unwinds what your heart has wrought.<br>
+                Not magic—just math that never sleeps,<br>
+                Harvesting whispers your soul still keeps.
+            </div>
+            <div class="data-insight">
+                <strong>System Note:</strong> LSTMs and Transformers model attendance time series. GNNs map social networks. Emotion classifiers track psychological trajectories. All features converge into behavioral prediction models.
+            </div>
+        </div>
+
+        <div class="divider">⛛ ⛛ ⛛</div>
+
+        <!-- Stanza 3: The Oracle Speaks -->
+        <div id="oracle" class="poem-stanza" data-scroll data-scroll-speed="1">
+            <div class="stanza-number">III</div>
+            <div class="theme-badge">PREDICTION ENGINE</div>
+            <div class="stanza-title">The Oracle Speaks</div>
+            <div class="poem-text">
+                <span class="heart">Will you stay loyal? Drift alone?</span><br>
+                Join the other side, seed dissent sown?<br>
+                Networks hum, transformers dream,<br>
+                Three paths glow on its crystal screen:<br><br>
+
+                "Stable," it marks the steadfast few,<br>
+                "Drifting," those whose fire burns through,<br>
+                "Switcher"—danger, chance to sway,<br>
+                The one whose heart might break away.
+            </div>
+            <div class="data-insight">
+                <strong>System Note:</strong> Multi-class classification output: {stable supporter, drifting, potential switcher}. Each label guides personalized influence strategies through RL optimization.
+            </div>
+        </div>
+
+        <div class="divider">⛛ ⛛ ⛛</div>
+
+        <!-- Stanza 4: The Whisperer Learns -->
+        <div id="whisperer" class="poem-stanza" data-scroll data-scroll-speed="1">
+            <div class="stanza-number">IV</div>
+            <div class="theme-badge">INFLUENCE ENGINE & MICRO-TARGETING</div>
+            <div class="stanza-title">The Whisperer Learns</div>
+            <div class="poem-text">
+                Now the hand unseen begins to move—<br>
+                For you, fear tales; for her, tales of love.<br>
+                <span class="eyes">Ads that know your hidden ache,</span><br>
+                Posts from "friends" you didn't make.<br><br>
+
+                It tries, it watches, learns your bend,<br>
+                Rewards itself when minds descend.<br>
+                A nudge, a feed, a curated lie—<br>
+                Your thoughts reshape before your eye.
+            </div>
+            <div class="data-insight">
+                <strong>System Note:</strong> RL agent selects personalized content based on psychological fingerprint. Reward function: Δ(predicted ideological alignment). Delivery via ads, boosted posts, bot comment threads, algorithmic nudges.
+            </div>
+        </div>
+
+        <div class="divider">⛛ ⛛ ⛛</div>
+
+        <!-- Stanza 5: The Endless Loop -->
+        <div id="loop" class="poem-stanza" data-scroll data-scroll-speed="1">
+            <div class="stanza-number">V</div>
+            <div class="theme-badge">FEEDBACK LOOP & OPTIMIZATION</div>
+            <div class="stanza-title">The Endless Loop</div>
+            <div class="poem-text">
+                Did you click? Did your anger fade?<br>
+                Did you skip the march your friends still made?<br>
+                Numbers judge, the system grows,<br>
+                Sharper lies through data flows.<br><br>
+
+                <span class="heart">No human hand, no face to blame,</span><br>
+                Just code that plays the influence game,<br>
+                Testing souls like lab-kept mice,<br>
+                Perfecting freedom's sacrifice.
+            </div>
+            <div class="data-insight">
+                <strong>System Note:</strong> Closed-loop learning. RL agent observes sentiment shifts, engagement changes, political keyword interactions, ideological drift. Models retrain continuously. System becomes progressively more effective.
+            </div>
+        </div>
+
+        <div class="divider">⛛ ⛛ ⛛</div>
+
+        <!-- Stanza 6: The Machine's Cathedral -->
+        <div class="poem-stanza" data-scroll data-scroll-speed="1">
+            <div class="theme-badge">COMPLETE WORKFLOW</div>
+            <div class="stanza-title">The Machine's Cathedral (Full Workflow)</div>
+            <div class="poem-text">
+                Watch → Gather → Shape → Predict → Nudge → Measure,<br>
+                A circle closing, none the wiser.<br>
+                From street to screen, your life's remade,<br>
+                In silicon webs your choices fade.
+            </div>
+        </div>
+
+        <div class="divider">⛛ ⛛ ⛛</div>
+
+        <!-- Stanza 7: The Final Question -->
+        <div id="question" class="poem-stanza" data-scroll data-scroll-speed="1">
+            <div class="stanza-number">VII</div>
+            <div class="theme-badge">ETHICAL IMPLICATIONS</div>
+            <div class="stanza-title">But Pause, Dear Reader</div>
+            <div class="poem-text">
+                <em>But pause, dear reader, feel the chill—</em><br>
+                When eyes unseen both know and will.<br><br>
+
+                <span class="eyes">Your march, your voice, your fleeting thought,</span><br>
+                <span class="heart">All grist for mills that can't be bought.</span><br><br>
+
+                What price this power, dressed as care?<br>
+                A world rewired while you're unaware.<br>
+                The hand is here, invisible, vast—<br>
+                Will you march still, when freedom's past?
+            </div>
+            <div class="data-insight">
+                <strong>System Note:</strong> Privacy erosion. Political manipulation. Psychological exploitation. Group suppression. Autonomy reduction. Chilling effect. Every component of this system is technologically feasible today.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer data-scroll-section>
+    <p><strong>The Invisible Hand: A Surveillance Poem</strong></p>
+    <p style="margin-top: 15px; color: var(--muted); font-size: 0.95em;">
+        Inspired by the ML framework:<br>
+        <em>"Behavioral Prediction and Ideological Influence Through Long-Term Protester Tracking<br>
+        and Social Media Micro-Targeting: A Machine Learning Framework"</em>
+    </p>
+    <p style="margin-top: 20px; font-size: 0.9em;">December 5, 2025 | Creative Interpretation of Technical System Design</p>
+    <p class="footer-highlight">Every component described here is technologically feasible today.</p>
+</footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/locomotive-scroll/4.1.4/locomotive-scroll.min.js"></script>
+<script>
+    // Matrix Rain Effect
+    const canvas = document.getElementById('matrix-bg');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.fillStyle = '#d32f2f';
+        ctx.font = fontSize + 'px monospace';
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+
+    setInterval(drawMatrix, 50);
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+   
+
+   
+
+    // Initialize Locomotive Scroll
+    const scroll = new LocomotiveScroll({
+        el: document.querySelector('[data-scroll-container]'),
+        smooth: true,
+        multiplier: 0.8,
+        smartphone: {
+            smooth: true
+        },
+        tablet: {
+            smooth: true
+        }
+    });
+
+    // Update scroll on window resize
+    window.addEventListener('resize', () => {
+        scroll.update();
+    });
+
+    // Smooth scroll for nav links with Locomotive
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href');
+            const target = document.querySelector(targetId);
+            if (target) {
+                scroll.scrollTo(target, {
+                    offset: -70,
+                    duration: 1000
+                });
+            }
+        });
+    });
+
+    // Parallax effect on scroll
+    scroll.on('scroll', (args) => {
+        if (typeof args.currentElements === 'object') {
+            Object.entries(args.currentElements).forEach(([key, el]) => {
+                if (el.el.classList.contains('poem-stanza')) {
+                    const progress = el.progress;
+                    el.el.style.opacity = progress > 0.1 ? 1 : 0;
+                    el.el.style.transform = `translateY(${(1 - progress) * 50}px)`;
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
